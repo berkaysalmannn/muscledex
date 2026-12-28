@@ -202,10 +202,12 @@
     "noneLast7": "No hay entrenamientos en los últimos 7 días."
   },
   "volume": {
-    "high": "10+ series efectivas, 2+ días",
-    "mid": "5+ series efectivas",
-    "low": "Menos de 5 series efectivas",
-    "none": "No trabaja"
+    "over": "Demasiado: más de 30 series",
+    "high": "Bien: 10-30 series efectivas",
+    "mid": "Medio: 4-10 series efectivas",
+    "low": "Poco: menos de 4 series efectivas",
+    "none": "No trabaja",
+    "overNote": "Los músculos en morado reciben más de 30 series esta semana. No se ha demostrado que tanto volumen desarrolle más músculo y puede costar más recuperarse. Plantéate quitar algunas series."
   },
   "log": {
     "start": "Empezar entrenamiento",

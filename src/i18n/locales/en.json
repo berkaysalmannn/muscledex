@@ -202,10 +202,12 @@
     "noneLast7": "No workouts logged in the last 7 days."
   },
   "volume": {
-    "high": "10+ effective sets, 2+ days",
-    "mid": "5+ effective sets",
-    "low": "Under 5 effective sets",
-    "none": "Not trained"
+    "over": "Too much: over 30 sets",
+    "high": "Good: 10-30 effective sets",
+    "mid": "Medium: 4-10 effective sets",
+    "low": "Low: under 4 effective sets",
+    "none": "Not trained",
+    "overNote": "Purple muscles get more than 30 sets this week. That much has not been shown to build more muscle, and recovery can get harder. Consider dropping a few sets."
   },
   "log": {
     "start": "Start workout",

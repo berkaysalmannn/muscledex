@@ -6,7 +6,7 @@ import { EXERCISE_BY_ID } from '../lib/data'
 import { LEVEL_VAR } from '../lib/muscleColor'
 import { MUSCLES, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
-import { stimulusLevel } from '../lib/stimulus'
+import { shownSets, stimulusLevel } from '../lib/stimulus'
 import { loggedWeek, useLogs } from '../store/logs'
 import { plannedWeek, type Program } from '../store/programs'
 import { useSettings } from '../store/settings'
@@ -57,6 +57,7 @@ export default function WeekVolume({ program }: { program: Program }) {
         ))}
       </div>
       <Legend className="mt-3" kind="volume" />
+      {Object.values(levels).includes('over') && <p className="mt-3 rounded-[var(--radius-s)] border border-m-over px-3 py-2">{t('volume.overNote')}</p>}
       {done && worked.length === 0 && <p className="mt-4 text-muted">{t('prog.noneLast7')}</p>}
       {worked.length > 0 && (
         <>
@@ -69,7 +70,7 @@ export default function WeekVolume({ program }: { program: Program }) {
                   <span className="text-sm text-muted">{muscleLocal(m, i18n.language)}</span>
                 </span>
                 <span className="text-right leading-tight tabular-nums">
-                  {t('prog.setsValue', { value: num.format(v.sets) })}
+                  {t('prog.setsValue', { value: num.format(shownSets(v)) })}
                   <span className="block text-sm text-muted">
                     {t('prog.dayCount', { count: v.days })}
                     {v.rir !== null && `, RIR ${num.format(v.rir)}`}

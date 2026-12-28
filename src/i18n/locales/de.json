@@ -202,10 +202,12 @@
     "noneLast7": "Kein Training in den letzten 7 Tagen."
   },
   "volume": {
-    "high": "10+ effektive Sätze, 2+ Tage",
-    "mid": "5+ effektive Sätze",
-    "low": "Unter 5 effektive Sätze",
-    "none": "Nicht trainiert"
+    "over": "Zu viel: über 30 Sätze",
+    "high": "Gut: 10-30 effektive Sätze",
+    "mid": "Mittel: 4-10 effektive Sätze",
+    "low": "Wenig: unter 4 effektive Sätze",
+    "none": "Nicht trainiert",
+    "overNote": "Lila Muskeln bekommen diese Woche mehr als 30 Sätze. Dass so viel mehr Muskeln aufbaut, ist nicht belegt, und die Erholung kann schwerer fallen. Streiche eventuell ein paar Sätze."
   },
   "log": {
     "start": "Training starten",

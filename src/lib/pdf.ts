@@ -15,7 +15,7 @@ function printColors() {
   document.body.append(el)
   const css = getComputedStyle(el)
   const get = (name: string) => css.getPropertyValue(name).trim()
-  const out = { ink: get('--ink'), muted: get('--muted'), line: get('--line'), high: get('--m-high'), mid: get('--m-mid'), low: get('--m-low'), none: get('--m-none') }
+  const out = { ink: get('--ink'), muted: get('--muted'), line: get('--line'), over: get('--m-over'), high: get('--m-high'), mid: get('--m-mid'), low: get('--m-low'), none: get('--m-none') }
   el.remove()
   return out
 }

@@ -1,9 +1,10 @@
 /**
  * The single source of truth for muscle colours.
+ * 'over' (purple) is only for weekly volume; exercise scores never reach it.
  * 7-10 high (red), 4-6 mid (orange), 1-3 low (yellow), 0/none grey.
  * Actual colour values are CSS variables in styles.css.
  */
-export type Level = 'high' | 'mid' | 'low' | 'none'
+export type Level = 'over' | 'high' | 'mid' | 'low' | 'none'
 
 export function muscleLevel(score: number | undefined | null): Level {
   if (!score || score < 1) return 'none'
@@ -13,6 +14,7 @@ export function muscleLevel(score: number | undefined | null): Level {
 }
 
 export const LEVEL_VAR: Record<Level, string> = {
+  over: '--m-over',
   high: '--m-high',
   mid: '--m-mid',
   low: '--m-low',

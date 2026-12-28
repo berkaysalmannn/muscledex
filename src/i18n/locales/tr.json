@@ -202,10 +202,12 @@
     "noneLast7": "Son 7 günde kayıtlı antrenman yok."
   },
   "volume": {
-    "high": "10+ etkili set, 2+ gün",
-    "mid": "5+ etkili set",
-    "low": "5'ten az etkili set",
-    "none": "Çalışmıyor"
+    "over": "Fazla: 30 setten çok",
+    "high": "İyi: 10-30 etkili set",
+    "mid": "Orta: 4-10 etkili set",
+    "low": "Az: 4 etkili setten az",
+    "none": "Çalışmıyor",
+    "overNote": "Mor kaslara bu hafta 30’dan fazla set düşüyor. Bu kadarının daha çok geliştirdiği gösterilmedi, toparlanman zorlaşabilir. Birkaç set azaltmayı düşün."
   },
   "log": {
     "start": "Antrenmana başla",

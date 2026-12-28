@@ -29,7 +29,7 @@ TR, EN, ES, DE, FR, PT-BR. Cihaz dilini algıla, yoksa EN. Dil dosyaları yalnı
 ## Tasarım
 - Sade, modern, spor salonunda tek elle kullanılır. Dokunma alanı en az 48 px, gövde yazısı en az 16 px. Kahraman öğe 3D modeldir; gerisi sakin.
 - Nötr yüzeyler + tek vurgu rengi. Mor gradyan, cam efekti, emoji ikon, her şeyi kart yapma yok.
-- **Kas renkleri (3D, 2B, listeler, her yerde aynı):** çalışmayan kas, kemik, tendon gri; 7-10 kırmızı `#E5252A`; 4-6 turuncu `#FF8A1F`; 1-3 sarı `#FFD23F`. Üç düz renk, ara ton veya geçiş yok. Tek yerde tanımla: `muscleColor(score)` + CSS değişkenleri. Haritanın yanında küçük renk açıklaması olsun; renk körlüğü için listede seviye adı da yazsın. Bu üç renk başka amaçla kullanılmaz, uygulamanın vurgu rengi bunlardan farklı olsun.
+- **Kas renkleri (3D, 2B, listeler, her yerde aynı):** çalışmayan kas, kemik, tendon gri; 7-10 kırmızı `#E5252A`; 4-6 turuncu `#FF8A1F`; 1-3 sarı `#FFD23F`. Üç düz renk, ara ton veya geçiş yok. Yalnız haftalık hacim haritasında dördüncü renk mor `#A24BFF` = haftada 30 setten fazla (sınırların dayanağı `docs/VOLUME-SCIENCE.md`). Tek yerde tanımla: `muscleColor(score)` + CSS değişkenleri. Haritanın yanında küçük renk açıklaması olsun; renk körlüğü için listede seviye adı da yazsın. Bu üç renk başka amaçla kullanılmaz, uygulamanın vurgu rengi bunlardan farklı olsun.
 - Açık ve koyu tema eşit özenle; 3D sahnenin zemini ve ışığı da temaya uyar. Kontrast WCAG AA. `prefers-reduced-motion` desteklenir.
 
 ## Teknik sınırlar

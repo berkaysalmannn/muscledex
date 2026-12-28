@@ -18,6 +18,7 @@
   --video-bg: #000; /* the clips are filmed on black */
   --danger: #c4161c;
   --danger-ink: #fff;
+  --m-over: #a24bff;
   --m-high: #e5252a;
   --m-mid: #ff8a1f;
   --m-low: #ffd23f;
@@ -93,6 +94,7 @@
   --color-danger-ink: var(--danger-ink);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-m-over: var(--m-over);
   --color-m-high: var(--m-high);
   --color-m-mid: var(--m-mid);
   --color-m-low: var(--m-low);

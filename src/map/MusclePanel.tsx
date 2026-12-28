@@ -10,7 +10,7 @@ import { muscleLevel, LEVEL_VAR, type Level } from '../lib/muscleColor'
 import { MUSCLE_BY_ID, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
 
-const SECTIONS: Exclude<Level, 'none'>[] = ['high', 'mid', 'low']
+const SECTIONS: Exclude<Level, 'none' | 'over'>[] = ['high', 'mid', 'low']
 
 export default function MusclePanel({ id, onClose }: { id: string; onClose: () => void }) {
   const { t, i18n } = useTranslation()

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { stimulusLevel, weekStimulus, type Effort } from './stimulus'
+import { shownSets, stimulusLevel, weekStimulus, type Effort } from './stimulus'
 
 const m = () => ({ lats: 9, biceps: 5, forearm: 2 })
 const sets = (n: number, rir: number | null = 1, reps = 10): Effort[] => [{ exId: 'x', sets: n, reps, rir }]
@@ -7,7 +7,7 @@ const sets = (n: number, rir: number | null = 1, reps = 10): Effort[] => [{ exId
 describe('weekStimulus', () => {
   it('counts main muscles fully, helpers half and light work not at all', () => {
     const v = weekStimulus([sets(4)], m)
-    expect(v.lats).toEqual({ sets: 4, days: 1, rir: 1 })
+    expect(v.lats).toEqual({ sets: 4, total: 4, days: 1, rir: 1 })
     expect(v.biceps.sets).toBe(2)
     expect(v.forearm).toBeUndefined()
   })
@@ -20,7 +20,16 @@ describe('weekStimulus', () => {
     const two = weekStimulus([sets(8), sets(8)], m).lats
     expect(one.sets).toBe(13.5)
     expect(two).toMatchObject({ sets: 16, days: 2 })
-    expect([stimulusLevel(one), stimulusLevel(two)]).toEqual(['mid', 'high'])
+    expect([stimulusLevel(one), stimulusLevel(two)]).toEqual(['high', 'high'])
+  })
+  it('colours by the limits found in research', () => {
+    const level = (perDay: number, days: number) => stimulusLevel(weekStimulus(Array.from({ length: days }, () => sets(perDay)), m).lats)
+    expect([level(3, 1), level(4, 1), level(9, 1), level(10, 1), level(10, 3), level(31, 1), level(8, 4)]).toEqual(['low', 'mid', 'mid', 'high', 'high', 'over', 'over'])
+    expect(stimulusLevel(undefined)).toBe('none')
+  })
+  it('shows all of the work when it is too much, even in one day', () => {
+    const s = weekStimulus([sets(40)], m).lats
+    expect([s.sets, shownSets(s)]).toEqual([25.5, 40])
   })
   it('keeps an unrecorded RIR out of the average', () => {
     expect(weekStimulus([[...sets(2, null), ...sets(2, 0)]], m).lats.rir).toBe(0)

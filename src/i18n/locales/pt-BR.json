@@ -202,10 +202,12 @@
     "noneLast7": "Nenhum treino nos últimos 7 dias."
   },
   "volume": {
-    "high": "10+ séries efetivas, 2+ dias",
-    "mid": "5+ séries efetivas",
-    "low": "Menos de 5 séries efetivas",
-    "none": "Não trabalha"
+    "over": "Demais: mais de 30 séries",
+    "high": "Bom: 10-30 séries efetivas",
+    "mid": "Médio: 4-10 séries efetivas",
+    "low": "Pouco: menos de 4 séries efetivas",
+    "none": "Não trabalha",
+    "overNote": "Os músculos em roxo recebem mais de 30 séries nesta semana. Não foi demonstrado que tanto volume gere mais músculo, e a recuperação pode ficar mais difícil. Considere tirar algumas séries."
   },
   "log": {
     "start": "Começar treino",

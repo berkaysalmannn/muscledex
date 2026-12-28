@@ -202,10 +202,12 @@
     "noneLast7": "Aucune séance ces 7 derniers jours."
   },
   "volume": {
-    "high": "10+ séries efficaces, 2+ jours",
-    "mid": "5+ séries efficaces",
-    "low": "Moins de 5 séries efficaces",
-    "none": "Non travaillé"
+    "over": "Trop : plus de 30 séries",
+    "high": "Bien : 10-30 séries efficaces",
+    "mid": "Moyen : 4-10 séries efficaces",
+    "low": "Peu : moins de 4 séries efficaces",
+    "none": "Non travaillé",
+    "overNote": "Les muscles en violet reçoivent plus de 30 séries cette semaine. Rien ne montre qu’un tel volume développe plus de muscle, et la récupération peut devenir plus difficile. Pense à retirer quelques séries."
   },
   "log": {
     "start": "Démarrer la séance",
