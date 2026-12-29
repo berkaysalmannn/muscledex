@@ -25,7 +25,7 @@ const [score, a, b] = best
 const [from, len] = cut ? cut.split('+').map(Number) : [a / FPS, (b - a) / FPS]
 const vf = [crop && `crop=${crop}`, 'scale=640:-2:flags=lanczos'].filter(Boolean).join(',')
 fs.mkdirSync('public/videos', { recursive: true })
-ff('-ss', `${from}`, '-t', `${len}`, '-i', clip, '-vf', `${vf},fps=${FPS + 3},format=yuv420p`, '-an', '-c:v', 'libsvtav1', '-crf', '23', '-preset', '4', '-g', '600', '-loop', '0', `public/videos/${id}.avif`)
+ff('-ss', `${from}`, '-t', `${len}`, '-i', clip, '-vf', `${vf},fps=${FPS + 3},format=yuv420p`, '-an', '-c:v', 'libsvtav1', '-crf', '32', '-preset', '4', '-g', '600', '-loop', '0', `public/videos/${id}.avif`)
 ff('-ss', `${from}`, '-i', clip, '-vf', vf, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '80', `public/videos/${id}-still.webp`)
 const list = 'src/data/videos.json', have = fs.existsSync(list) ? JSON.parse(fs.readFileSync(list, 'utf8')) : []
 fs.writeFileSync(list, JSON.stringify([...new Set([...have, id])].sort(), null, 2) + '\n')
