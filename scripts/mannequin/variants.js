@@ -7,25 +7,26 @@ import { steel, rubber } from './scene.js'
 import { joint, limb, armOf, legOf, shoulder, pair, stand, bench, sit, lie, cable, pull } from './more.js'
 
 const ZONE = { chest_upper: 'chest', chest_mid: 'chest', chest_lower: 'chest', front_delts: 'delts', side_delts: 'delts', rear_delts: 'delts', lats: 'lats', teres_major: 'lats', upper_traps: 'traps', mid_traps: 'traps', lower_traps: 'traps', rhomboids: 'traps', biceps: 'biceps', brachialis: 'biceps', brachioradialis: 'forearm', forearm_flexors: 'forearm', forearm_extensors: 'forearm', triceps: 'triceps', abs: 'abs', deep_core: 'abs', obliques: 'obliques', lower_back: 'lower_back', glute_max: 'glutes', glute_med: 'glutes', quads: 'quads', hamstrings: 'hamstrings', gastrocnemius: 'calves', soleus: 'calves' }
-function glow(id) {
+export function glow(id) {
   const best = {}, m = data.find((e) => e.id === id).m
   for (const [k, v] of Object.entries(m)) if (ZONE[k]) best[ZONE[k]] = Math.max(best[ZONE[k]] ?? 0, v)
   const top = Math.max(...Object.values(best)), hot = Object.keys(best).filter((z) => best[z] >= top - 1)
   return { hot, warm: Object.keys(best).filter((z) => best[z] >= 6 && !hot.includes(z)) }
 }
-const cam = (from, at, fov, key) => ({ from, at, fov, ...(key && { key }) })
-const foot = (p, S) => p.b[`foot.${S}`].head
-const FWD = V(0, 0, 1)
+export const cam = (from, at, fov, key) => ({ from, at, fov, ...(key && { key }) })
+export const foot = (p, S) => p.b[`foot.${S}`].head
+export const FWD = V(0, 0, 1)
 /** Both hands on one bar. */
-const grab = (p, at, grip, o) => both((S, k) => hand(p, S, k, { at: at.clone().add(V(k * grip)), r: 0.016, ...o, f: o.f.clone(), palm: o.palm.clone(), pole: typeof o.pole === 'function' ? o.pole(k) : o.pole }))
-const ez = () => { const g = barbell(0.12, 1.1); g.children.forEach((c) => { if (Math.abs(c.position.x) > 0.4) c.position.x -= Math.sign(c.position.x) * 0.34 }); return g }
+export const grab = (p, at, grip, o) => both((S, k) => hand(p, S, k, { at: at.clone().add(V(k * grip)), r: 0.016, ...o, f: o.f.clone(), palm: o.palm.clone(), pole: typeof o.pole === 'function' ? o.pole(k) : o.pole }))
+export const ez = () => { const g = barbell(0.12, 1.1); g.children.forEach((c) => { if (Math.abs(c.position.x) > 0.4) c.position.x -= Math.sign(c.position.x) * 0.34 }); return g }
+export const trap = () => { const g = new THREE.Group(), b = barbell(0.21, 1.9); b.children.slice().forEach((c) => { if (Math.abs(c.position.x) < 0.4) b.remove(c) }); g.add(b); const rod = (a, c) => { const r = bar(a.distanceTo(c), 0.016); place(r, mix(a, c, 0.5), c.clone().sub(a)); g.add(r) }; const y = -0.0, w = 0.3, d = 0.34; for (const k of [1, -1]) { rod(V(k * w, y, -d), V(k * w, y, d)); rod(V(k * w, y, d), V(k * 0.62, y, 0)); rod(V(k * w, y, -d), V(k * 0.62, y, 0)) } rod(V(-w, y, d), V(w, y, d)); rod(V(-w, y, -d), V(w, y, -d)); return g }
 const kettlebell = () => { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.SphereGeometry(0.095, 40, 28), rubber), h = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.014, 16, 40), steel); b.position.y = -0.135; h.position.y = -0.045; g.add(b, h); return g }
 
 // ---- Lying and incline presses, flies, skull crushers
-function flat(g, floor) { if (floor) return; const b = box(0.3, 0.09, 1.25); b.position.set(0, 0.4, -0.32); g.add(b); for (const z of [0.1, -0.75]) { const l = box(0.24, 0.36, 0.06); l.position.set(0, 0.18, z); g.add(l) } }
-function down(p, floor) { lie(p, V(0, floor ? 0.012 : 0.445, -0.42), floor ? -88 : -90); both((S, k) => leg(p, S, k, { ankle: V(k * (floor ? 0.15 : 0.26), foot(p, S).y, floor ? 0.5 : 0.52), out: floor ? 8 : 18, knee: V(k * (floor ? 0.1 : 0.3), 1, floor ? 0.3 : 0.6) })) }
+export function flat(g, floor) { if (floor) return; const b = box(0.3, 0.09, 1.25); b.position.set(0, 0.4, -0.32); g.add(b); for (const z of [0.1, -0.75]) { const l = box(0.24, 0.36, 0.06); l.position.set(0, 0.18, z); g.add(l) } }
+export function down(p, floor) { lie(p, V(0, floor ? 0.012 : 0.445, -0.42), floor ? -88 : -90); both((S, k) => leg(p, S, k, { ankle: V(k * (floor ? 0.15 : 0.26), foot(p, S).y, floor ? 0.5 : 0.52), out: floor ? 8 : 18, knee: V(k * (floor ? 0.1 : 0.3), 1, floor ? 0.3 : 0.6) })) }
 function declined(g) { const b = box(0.3, 0.09, 1.2); b.quaternion.copy(Q(X, -14)); b.position.set(0, 0.47, -0.3); g.add(b); const l = box(0.24, 0.5, 0.06), m = box(0.24, 0.2, 0.06), r = bar(0.44, 0.045); l.position.set(0, 0.26, 0.14); m.position.set(0, 0.12, -0.72); r.position.set(0, 0.36, 0.52); r.children.forEach((c) => (c.material = rubber)); g.add(l, m, r) }
-const press = ({ on = 'flat', tool = 'bar', grip = 0.38, neutral, one }) => ({
+const press = ({ on = 'flat', tool = 'bar', grip = 0.38, neutral, one, under, vertical }) => ({
   cam: on === 'incline' ? cam([3.3, 1.5, 3.4], [0, 0.78, -0.05], 25) : on === 'floor' ? cam([3.7, 1.6, 2.4], [0, 0.32, -0.05], 24) : cam([3.7, 1.7, 2.7], [0, 0.62, -0.05], 24),
   setup(g) { if (on === 'incline') bench(g); else if (on === 'decline') declined(g); else flat(g, on === 'floor'); if (tool === 'bar') { g.b = barbell(0.18); g.add(g.b) } else pair(g, 0.06) },
   pose(p, s, g) {
@@ -33,7 +34,7 @@ const press = ({ on = 'flat', tool = 'bar', grip = 0.38, neutral, one }) => ({
     else if (on === 'decline') { lie(p, V(0, 0.385, -0.42), -104); both((S, k) => leg(p, S, k, { ankle: V(k * 0.13, 0.32, 0.44), out: 0, up: -10, knee: V(k * 0.1, 1, 0.5) })) }
     else down(p, on === 'floor')
     const low = on === 'floor' ? 0.2 : on === 'incline' ? 0.06 : 0.12, z0 = on === 'decline' ? 0.24 : on === 'incline' ? 0.16 : 0.17
-    if (tool === 'bar') { const sh = shoulder(p, 'L'), top = Math.sqrt(armOf(p, 'L') ** 2 - (grip - 0.19) ** 2) + 0.05, at = V(0, lerp(sh.y + low, sh.y + top, s), lerp(sh.z + z0, sh.z + 0.05, s)); place(g.b, at); return grab(p, at, grip, { f: Y, palm: FWD, pole: (k) => V(k * (grip < 0.25 ? 0.35 : 1), -0.6, 0.5) }) }
+    if (tool === 'bar') { const sh = shoulder(p, 'L'), top = Math.sqrt(armOf(p, 'L') ** 2 - (grip - 0.19) ** 2) + 0.05, at = V(0, lerp(sh.y + low, sh.y + top, s), vertical ? sh.z + 0.12 : lerp(sh.z + z0, sh.z + 0.05, s)); place(g.b, at); return grab(p, at, grip, { f: Y, palm: under ? V(0, 0, -1) : FWD, pole: (k) => V(k * (grip < 0.25 || under ? 0.35 : 1), -0.6, under ? 0.9 : 0.5) }) }
     both((S, k) => { const t = one && k < 0 ? 0 : s, sh = shoulder(p, S), at = V(lerp(sh.x + k * (neutral ? 0.07 : 0.2), sh.x - k * 0.05, t), lerp(sh.y + low, sh.y + armOf(p, S) + 0.055, t), lerp(sh.z + z0, sh.z + 0.05, t)); const h = hand(p, S, k, { at, f: Y, palm: neutral ? V(-k) : FWD, pole: V(k * (neutral ? 0.35 : 1), -0.6, neutral ? 0.9 : 0.45) }); place(g[S], at, h.axis) })
   },
 })
@@ -60,22 +61,23 @@ const squat = ({ hold, depth = 0.42, lean = 36, back = 0.24, stance = 0.03, out 
   },
 })
 // ---- Hinges
-const hinge = ({ tool = 'bar', lean = 76, back = 0.27, drop = 0.085, stance = 0, out = 6, grip = 0.27, floor = 0, up, one }) => ({
-  cam: tool === 'kb' ? cam([4.0, 1.1, 2.6], [0, 0.86, 0], 25) : cam([4.3, 1.1, -2.1], [0, 0.86, 0], 25, [2.4, 3.6, -1.6]), setup(g) { if (tool === 'bar') { g.b = barbell(floor || 0.2); g.add(g.b) } else if (tool === 'kb') { g.b = kettlebell(); g.add(g.b) } else pair(g, 0.06) },
+const hinge = ({ tool = 'bar', lean = 76, back = 0.27, drop = 0.085, stance = 0, out = 6, grip = 0.27, floor = 0, up, one, lift = 0 }) => ({
+  cam: tool === 'kb' ? cam([4.0, 1.1, 2.6], [0, 0.86, 0], 25) : cam([4.3, 1.1, -2.1], [0, 0.86, 0], 25, [2.4, 3.6, -1.6]), setup(g) { if (tool === 'bar') { g.b = barbell(floor === 0.5 ? 0.2 : floor || 0.2); g.add(g.b) } else if (tool === 'trap') { g.b = trap(); g.add(g.b) } else if (tool === 'kb') { g.b = kettlebell(); g.add(g.b) } else pair(g, 0.06) },
   pose(p, s, g) {
-    const t = up ? 1 - s : s, h = p.b.root.head; trunk(p, { hip: V(one ? 0.06 : 0, h.y - lerp(0.006, drop, t), h.z - lerp(0.01, back, t)), lean: lerp(1, lean, t), head: -lean * 0.42 * t })
-    leg(p, 'L', 1, { ankle: foot(p, 'L').clone().add(V(one ? -0.03 : stance)), out, knee: V(Math.sin(rad(out)), 0, Math.cos(rad(out))) })
-    if (one) { const a = rad(lerp(4, lean + 4, t)); leg(p, 'R', -1, { ankle: joint(p, 'upperleg01.R').clone().add(V(0, -Math.cos(a), -Math.sin(a)).multiplyScalar(legOf(p, 'R') * 0.97)), up: lerp(10, lean + 8, t), out: 0, knee: V(0, -Math.sin(a), Math.cos(a)) }) } else leg(p, 'R', -1, { ankle: foot(p, 'R').clone().add(V(-stance)), out, knee: V(-Math.sin(rad(out)), 0, Math.cos(rad(out))) })
+    const t = up ? 1 - s : s, h = p.b.root.head; trunk(p, { hip: V(one ? 0.06 : 0, h.y + lift - lerp(0.006, drop, t), h.z - lerp(0.01, back, t)), lean: lerp(1, lean, t), head: -lean * 0.42 * t })
+    leg(p, 'L', 1, { ankle: foot(p, 'L').clone().add(V(one ? -0.03 : stance, lift)), out, knee: V(Math.sin(rad(out)), 0, Math.cos(rad(out))) })
+    if (one) { const a = rad(lerp(4, lean + 4, t)); leg(p, 'R', -1, { ankle: joint(p, 'upperleg01.R').clone().add(V(0, -Math.cos(a), -Math.sin(a)).multiplyScalar(legOf(p, 'R') * 0.97)), up: lerp(10, lean + 8, t), out: 0, knee: V(0, -Math.sin(a), Math.cos(a)) }) } else leg(p, 'R', -1, { ankle: foot(p, 'R').clone().add(V(-stance, lift)), out, knee: V(-Math.sin(rad(out)), 0, Math.cos(rad(out))) })
     const sh = shoulder(p, 'L'), kn = joint(p, 'lowerleg01.L'), l = armOf(p, 'L') + 0.055
     if (tool === 'db') return both((S, k) => { const x = shoulder(p, S), z = Math.max(x.z, kn.z + 0.11), at = V(k * 0.17, x.y - Math.sqrt(l * l - Math.min(0.12, (z - x.z) ** 2) - (x.x - k * 0.17) ** 2), z); hand(p, S, k, { at, f: V(0, -1, 0), palm: V(0, 0, -1), pole: V(k * 0.6, 0, -1) }); place(g[S], at) })
+    if (tool === 'trap') { const at = V(0, Math.max(floor, sh.y - Math.sqrt(l * l - (grip - sh.x) ** 2)), mix(kn, sh, 0.35).z); g.b.position.copy(at); return both((S, k) => hand(p, S, k, { at: at.clone().add(V(k * grip)), f: V(0, -1, 0), palm: V(-k), pole: V(k * 0.2, 0, -1) })) }
     const z = tool === 'kb' ? lerp(0.24, 0.1, t) : Math.max(kn.z + 0.075, foot(p, 'L').z + 0.1), low = tool === 'kb' ? 0.245 : floor, at = V(0, Math.max(low, sh.y - Math.sqrt(Math.max(0.01, l * l - (z - sh.z) ** 2 - (grip - sh.x) ** 2))), z)
     if (tool === 'kb') g.b.position.copy(at); else place(g.b, at)
     grab(p, at, grip, { f: V(0, -1, 0.05), palm: V(0, 0, -1), pole: (k) => V(k * 0.6, 0, -1) })
   },
 })
 const shrug = (tool) => ({
-  cam: cam([2.6, 1.4, -4.0], [0, 0.93, 0], 25, [2, 3.8, -2.4]), setup(g) { if (tool === 'bar') { g.b = barbell(0.19); g.add(g.b) } else pair(g, 0.062) },
-  pose(p, s, g) { stand(p); const y = 0.065 * s; if (tool === 'bar') { const sh = shoulder(p, 'L').clone(), at = V(0, sh.y - armOf(p, 'L') - 0.03 + y, sh.z + 0.13); place(g.b, at); return grab(p, at, 0.26, { f: V(0, -1, 0), palm: V(0, 0, -1), pole: (k) => V(k * 0.6, 0, -1), shrug: 15 * s }) } both((S, k) => { const sh = shoulder(p, S), at = sh.clone().add(V(k * 0.07, -(armOf(p, S) + 0.045) + y, 0.02)); const h = hand(p, S, k, { at, f: V(0, -1, 0), palm: V(-k), pole: V(k * 0.12, 0, -1), shrug: 15 * s }); place(g[S], at, h.axis) }) },
+  cam: cam([2.6, 1.4, -4.0], [0, 0.93, 0], 25, [2, 3.8, -2.4]), setup(g) { if (tool === 'bar') { g.b = barbell(0.19); g.add(g.b) } else if (tool === 'trap') { g.b = trap(); g.add(g.b) } else pair(g, 0.062) },
+  pose(p, s, g) { stand(p); const y = 0.065 * s; if (tool === 'trap') { const sh = shoulder(p, 'L').clone(), at = V(0, sh.y - armOf(p, 'L') - 0.04 + y, sh.z + 0.02); g.b.position.copy(at); return both((S, k) => hand(p, S, k, { at: at.clone().add(V(k * 0.3)), f: V(0, -1, 0), palm: V(-k), pole: V(k * 0.2, 0, -1), shrug: 15 * s })) } if (tool === 'bar') { const sh = shoulder(p, 'L').clone(), at = V(0, sh.y - armOf(p, 'L') - 0.03 + y, sh.z + 0.13); place(g.b, at); return grab(p, at, 0.26, { f: V(0, -1, 0), palm: V(0, 0, -1), pole: (k) => V(k * 0.6, 0, -1), shrug: 15 * s }) } both((S, k) => { const sh = shoulder(p, S), at = sh.clone().add(V(k * 0.07, -(armOf(p, S) + 0.045) + y, 0.02)); const h = hand(p, S, k, { at, f: V(0, -1, 0), palm: V(-k), pole: V(k * 0.12, 0, -1), shrug: 15 * s }); place(g[S], at, h.axis) }) },
 })
 // ---- Pulling
 const pullUp = ({ grip, under, neutral, knees }) => ({
@@ -150,10 +152,10 @@ const plank = ({ grip = 0.27, hands = 0, feet = 0, knees, diamond, still }) => (
 // ---- Floor core work
 const floorCam = cam([3.9, 1.4, 1.5], [0, 0.32, 0.05], 26)
 const behindHead = (p) => both((S, k) => { const h = p.b.head, at = h.p.clone().add(V(k * 0.085, 0.05, -0.02).applyQuaternion(h.q)); hand(p, S, k, { at, f: V(-k * 0.8, 0.5, -0.35).applyQuaternion(h.q), palm: V(-k * 0.4, 0, 1).applyQuaternion(h.q), pole: V(k, 0.2, 0.1).applyQuaternion(h.q), open: true }) })
-const twist = (p, yaw) => { const ax = Y.clone().applyQuaternion(p.b.spine01.q); for (const n of ['spine04', 'spine03', 'spine02', 'spine01']) p.turn(n, Q(ax, yaw / 4)); p.solve() }
-const HIP = V(0, 0.105, 0)
-const atSides = (p) => both((S, k) => { const sh = shoulder(p, S); hand(p, S, k, { at: V(sh.x + k * 0.14, 0.035, sh.z + 0.5), f: V(k * 0.1, -0.02, 1), palm: V(0, -1, 0), pole: V(k, 0.1, -0.2), open: true }) })
-const legLine = (p, S, k, deg, up = -60) => { const a = rad(deg); leg(p, S, k, { ankle: joint(p, `upperleg01.${S}`).clone().add(V(0, Math.sin(a), Math.cos(a)).multiplyScalar(legOf(p, S) * 0.985)), up, out: 0, knee: V(0, Math.cos(a), -Math.sin(a)) }) }
+export const twist = (p, yaw) => { const ax = Y.clone().applyQuaternion(p.b.spine01.q); for (const n of ['spine04', 'spine03', 'spine02', 'spine01']) p.turn(n, Q(ax, yaw / 4)); p.solve() }
+export const HIP = V(0, 0.105, 0)
+export const atSides = (p) => both((S, k) => { const sh = shoulder(p, S); hand(p, S, k, { at: V(sh.x + k * 0.14, 0.035, sh.z + 0.5), f: V(k * 0.1, -0.02, 1), palm: V(0, -1, 0), pole: V(k, 0.1, -0.2), open: true }) })
+export const legLine = (p, S, k, deg, up = -60) => { const a = rad(deg); leg(p, S, k, { ankle: joint(p, `upperleg01.${S}`).clone().add(V(0, Math.sin(a), Math.cos(a)).multiplyScalar(legOf(p, S) * 0.985)), up, out: 0, knee: V(0, Math.cos(a), -Math.sin(a)) }) }
 const allFours = (p, t, kick) => {
   trunk(p, { hip: V(0, 0.51, -0.18), lean: 84, head: -18 }); const th = joint(p, 'upperleg01.L'), a = limb(p, 'upperleg01.L', 'lowerleg01.L'), m = limb(p, 'lowerleg01.L', 'foot.L'), down = V(0, 0.075 - th.y, -m * 0.97)
   leg(p, 'L', 1, { ankle: th.clone().add(down), up: 170, out: 0, knee: V(0, -1, 0.5) }); const r = joint(p, 'upperleg01.R'), to = kick ? V(0, 0.06 + m * 0.98, -a) : V(0, 0.03, -(a + m) * 0.98)
@@ -161,7 +163,7 @@ const allFours = (p, t, kick) => {
   both((S, k) => { const sh = shoulder(p, S), g = V(sh.x + k * 0.02, 0.03, sh.z + 0.02), t2 = k > 0 && !kick ? t : 0, d = armOf(p, S) * 0.97; hand(p, S, k, { at: g.lerp(V(sh.x + k * 0.03, sh.y + 0.03, sh.z + d), t2).add(V(0, 0, 0.1 * Math.sin(Math.PI * t2))), f: FWD, palm: V(-k * t2, -1 + t2, 0), pole: V(k * 0.6, -0.2 * t2, -1 + t2), open: true }) })
 }
 // ---- Shoulders
-const up2 = (p, g, s, o) => both((S, k) => { const sh = shoulder(p, S), at = V(lerp(sh.x + k * o.x0, sh.x - k * 0.05, s), lerp(sh.y + o.y0, sh.y + armOf(p, S) + 0.17, s), sh.z + lerp(o.z0, 0.04, s)); const h = hand(p, S, k, { at, f: Y, palm: o.palm(k, s), pole: o.pole(k, s) }); place(g[S], at, h.axis) })
+export const up2 = (p, g, s, o) => both((S, k) => { const sh = shoulder(p, S), at = V(lerp(sh.x + k * o.x0, sh.x - k * 0.05, s), lerp(sh.y + o.y0, sh.y + armOf(p, S) + 0.17, s), sh.z + lerp(o.z0, 0.04, s)); const h = hand(p, S, k, { at, f: Y, palm: o.palm(k, s), pole: o.pole(k, s) }); place(g[S], at, h.axis) })
 
 const LIST = {
   bench_press_wide: press({ grip: 0.5 }), bench_press_close: press({ grip: 0.19 }), decline_bench_press: press({ on: 'decline' }), floor_press: press({ on: 'floor', grip: 0.33 }),
@@ -201,4 +203,5 @@ const LIST = {
   lateral_lunge: { cam: cam([1.4, 1.2, 4.9], [0.15, 0.86, 0], 27), setup(g) { g.d = dumbbell(0.065); g.add(g.d) }, pose(p, s, g) { const h = p.b.root.head, f = foot(p, 'L'), t = Math.min(1, s * 1.3), x = lerp(f.x, 0.62, t); trunk(p, { hip: V(lerp(0, 0.42, s), lerp(h.y - 0.006, 0.52, s), lerp(h.z, h.z - 0.2, s)), lean: 34 * s, head: -18 * s }); leg(p, 'L', 1, { ankle: V(x, f.y + 0.07 * Math.sin(Math.PI * t), f.z), out: 14, knee: V(0.25, 0, 1) }); leg(p, 'R', -1, { ankle: foot(p, 'R').clone().add(V(-0.05)), out: 8 }); const r = p.b.spine01.q, up = Y.clone().applyQuaternion(r), c = joint(p, 'spine01').clone().add(V(0, -0.02, 0.25).applyQuaternion(r)); place(g.d, c, up); both((S, k) => hand(p, S, k, { at: c.clone().addScaledVector(up, 0.045).add(V(k * 0.052)), f: V(-k * 0.25, 0.8, 0.55).applyQuaternion(r), palm: V(-k, 0, 0.1).applyQuaternion(r), pole: V(k * 0.35, -1, 0.1), fist: 0.35, r: 0.012 })) } },
   barbell_glute_bridge: { cam: cam([3.5, 1.2, 2.9], [0, 0.26, 0.05], 23), setup(g) { g.b = barbell(0.17); g.add(g.b) }, pose(p, s, g) { const B = p.b, a = lerp(-88, -115, s), R = Q(X, a), c = V(0, B['upperarm01.L'].head.y - 0.02, B.spine01.head.z - 0.085); trunk(p, { hip: B.root.head.clone().sub(c).applyQuaternion(R).add(V(0, 0.012, -0.5)), lean: a, curl: 5 * s, head: lerp(4, 20, s) }); both((S, k) => leg(p, S, k, { ankle: V(k * 0.14, foot(p, S).y, 0.5), out: 8, knee: V(k * 0.12, 1, 0.3) })); const at = joint(p, 'root').clone().add(V(0, -0.01, 0.165).applyQuaternion(R)); place(g.b, at); grab(p, at, 0.36, { f: V(0, -0.1, 1), palm: V(0, -1, -0.1), pole: (k) => V(k, 0.3, -0.6) }) } },
 }
+export const FAMILY = { press, curl, hinge, pullUp, pulldown, cableRow, pushdown, plank, squat, shrug, list: LIST }
 export const VARIANTS = Object.fromEntries(Object.entries(LIST).map(([id, m]) => [id, { ...glow(id), ...m }]))

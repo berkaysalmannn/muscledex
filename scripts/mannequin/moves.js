@@ -5,6 +5,7 @@ const limb = (p, a, b) => p.b[a].head.distanceTo(p.b[b].head)
 
 import { MORE } from './more.js'
 import { VARIANTS } from './variants.js'
+import { variants2 } from './variants2.js'
 export const MOVES = {
   ...MORE,
   ...VARIANTS,
@@ -163,3 +164,4 @@ function hinge(p, g, { lean, back, drop, floor = 0 }) {
 export function hang(p, g) {
   both((S, k) => { const sh = joint(p, `upperarm01.${S}`), l = limb(p, `upperarm01.${S}`, `lowerarm01.${S}`) + limb(p, `lowerarm01.${S}`, `wrist.${S}`), at = sh.clone().add(V(k * 0.07, -(l + 0.05), 0.02)); const h = hand(p, S, k, { at, f: V(0, -1, 0), palm: V(-k), pole: V(k * 0.12, 0, -1) }); place(g[S], at, h.axis) })
 }
+Object.assign(MOVES, variants2(MOVES))

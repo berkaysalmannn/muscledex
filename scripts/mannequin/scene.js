@@ -84,7 +84,7 @@ window.load = (id) => {
 const ease = (x) => x * x * x * (x * (6 * x - 15) + 10)
 const effort = (t) => (t < 0.08 ? 0 : t < 0.42 ? ease((t - 0.08) / 0.34) : t < 0.52 ? 1 : t < 0.92 ? 1 - ease((t - 0.52) / 0.4) : 0)
 window.frame = (t, png = false) => {
-  pose.reset(); const info = move.pose(pose, effort(t), props)
+  pose.reset(); const info = move.pose(pose, effort(t), props, t)
   for (const [m, o] of [[man.body, bodyMesh], [man.shorts, shortMesh]]) { o.geometry.attributes.position.array.set(deform(m, man.bones)); o.geometry.attributes.position.needsUpdate = true; o.geometry.computeVertexNormals() }
   composer.render()
   return [renderer.domElement.toDataURL(png ? 'image/png' : 'image/jpeg', 0.97), info ?? null]
