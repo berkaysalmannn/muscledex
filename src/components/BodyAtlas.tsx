@@ -138,6 +138,40 @@ function tint(out: Uint8ClampedArray, base: Uint8ClampedArray, idx: Int32Array, 
   }
 }
 
+const patches = new WeakMap<Atlas, Map<string, { img: ImageData; x: number; y: number }>>()
+
+/** One tinted muscle cut out of the plate, kept so that sliding over it again costs nothing. */
+function patch(atlas: Atlas, muscle: number, color: string, amount: number) {
+  const idx = atlas.pixels.get(muscle)
+  if (!idx?.length) return null
+  let known = patches.get(atlas)
+  if (!known) patches.set(atlas, (known = new Map()))
+  const key = `${muscle}-${color}-${amount}`
+  const old = known.get(key)
+  if (old) return old
+  let x0 = atlas.w
+  let x1 = 0
+  const y0 = (idx[0] / atlas.w) | 0
+  const y1 = (idx[idx.length - 1] / atlas.w) | 0
+  for (const i of idx) {
+    const x = i % atlas.w
+    if (x < x0) x0 = x
+    if (x > x1) x1 = x
+  }
+  const w = x1 - x0 + 1
+  const img = new ImageData(w, y1 - y0 + 1)
+  const at = new Int32Array(idx.length)
+  for (let k = 0; k < idx.length; k++) {
+    const from = idx[k] * 4
+    at[k] = (((idx[k] / atlas.w) | 0) - y0) * w + (idx[k] % atlas.w) - x0
+    for (let ch = 0; ch < 4; ch++) img.data[at[k] * 4 + ch] = atlas.base[from + ch]
+  }
+  tint(img.data, img.data.slice(), at, rgb(color), amount)
+  const made = { img, x: x0, y: y0 }
+  known.set(key, made)
+  return made
+}
+
 /**
  * Draws a large plate at the screen's real resolution. Browsers shrink an oversized canvas with a
  * cheap filter, which leaves jagged lines, so halve it step by step first.
@@ -170,15 +204,18 @@ interface Props {
   /** Selected muscle, drawn red. */
   selected?: string | null
   onSelect?: (id: string) => void
+  /** The muscle under a finger or mouse while it moves, null when there is none. */
+  onHover?: (id: string | null) => void
   /** Theme name, only used to recolour when it changes. */
   theme?: string
   label: string
   className?: string
 }
 
-export default function BodyAtlas({ view, size = 'lg', scores, levels, selected, onSelect, theme, label, className = '' }: Props) {
+export default function BodyAtlas({ view, size = 'lg', scores, levels, selected, onSelect, onHover, theme, label, className = '' }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const glowCanvas = useRef<HTMLCanvasElement>(null)
+  const hoverCanvas = useRef<HTMLCanvasElement>(null)
   const [atlas, setAtlas] = useState<Atlas | null>(null)
   const [failed, setFailed] = useState(false)
   const [hover, setHover] = useState(0)
@@ -232,17 +269,32 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
         tint(img.data, atlas.base, free, colorOf(level), 0.6)
       }
     }
-    if (hover && onSelect) {
-      const idx = atlas.pixels.get(hover)
-      if (idx && pressed) tint(img.data, atlas.base, idx, colorOf('high'), 0.8)
-      else if (idx) tint(img.data, img.data.slice(), idx, rgb(cssVar('--accent')), 0.35)
-    }
     const full = document.createElement('canvas')
     full.width = atlas.w
     full.height = atlas.h
     full.getContext('2d')!.putImageData(img, 0, 0)
     drawSmooth(el, full, width)
-  }, [atlas, resolved, hover, pressed, onSelect, theme, width])
+  }, [atlas, resolved, theme, width])
+
+  // The muscle under the finger lies on its own canvas: following it repaints that muscle only, never the body.
+  useEffect(() => {
+    const el = hoverCanvas.current
+    if (!atlas || !el || !onSelect) return
+    if (el.width !== atlas.w) {
+      el.width = atlas.w
+      el.height = atlas.h
+    }
+    if (!hover) return
+    const p = patch(atlas, hover, pressed ? cssVar(LEVEL_VAR.high) : cssVar('--accent'), pressed ? 0.8 : 0.35)
+    if (!p) return
+    const ctx = el.getContext('2d')!
+    ctx.putImageData(p.img, p.x, p.y)
+    return () => ctx.clearRect(p.x, p.y, p.img.width, p.img.height)
+  }, [atlas, hover, pressed, onSelect, theme])
+
+  useEffect(() => {
+    onHover?.(hover ? MUSCLES[hover - 1].id : null)
+  }, [hover, onHover])
 
   // Draw a static pixel-accurate glow silhouette for the selected muscle once on selection;
   // CSS animates only opacity + transform on this overlay canvas for 60 fps on phones.
@@ -345,8 +397,8 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
         onPointerMove={
           onSelect
             ? (e) => {
-                // A moving finger is a swipe; recolouring under it would make the turn stutter
-                if (e.pointerType !== 'mouse') return
+                // A finger only counts while it is down
+                if (e.pointerType !== 'mouse' && !e.buttons) return
                 const v = idAt(e)
                 if (v !== hover) setHover(v)
               }
@@ -356,6 +408,7 @@ export default function BodyAtlas({ view, size = 'lg', scores, levels, selected,
         onPointerCancel={onSelect ? () => setHover(0) : undefined}
         onPointerLeave={onSelect ? () => setHover(0) : undefined}
       />
+      {onSelect && <canvas ref={hoverCanvas} aria-hidden className="pointer-events-none absolute inset-0 block h-full w-full" />}
       <canvas
         ref={glowCanvas}
         key={selected ?? 'none'}

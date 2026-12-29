@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import Icon from '../components/Icon'
 import BodyAtlas from '../components/BodyAtlas'
 import { MuscleDots } from '../components/exerciseParts'
-import { EXERCISE_BY_ID } from '../lib/data'
+import { EXERCISE_BY_ID, WITH_VIDEO } from '../lib/data'
 import { exerciseName } from '../lib/exercises'
 import { RIR_DEFAULT, RIR_MAX, rirText } from '../lib/stimulus'
 import { clock } from '../lib/week'
@@ -74,12 +74,21 @@ export default function ItemRow({ item, onChange, onRemove, handle, collapsed }:
           <Icon name="grip" className="size-5" />
         </button>
         <button className="flex min-h-16 min-w-0 flex-1 items-center gap-3 py-2.5 text-left" aria-expanded={shown} onClick={() => setOpen(!open)}>
+          {WITH_VIDEO.has(ex.id) && (
+            <img
+              src={`${import.meta.env.BASE_URL}videos/${ex.id}-still.webp`}
+              alt=""
+              loading="lazy"
+              draggable={false}
+              className="size-14 shrink-0 rounded-[var(--radius-s)] bg-[var(--video-bg)] object-cover"
+            />
+          )}
           <span className="min-w-0 flex-1">
             <span className="block font-medium">{name}</span>
-            <span className="block text-muted tabular-nums">
-              {t('prog.summary', { sets: item.sets, reps })}
-              <span className="ml-3">RIR {rirText(rir)}</span>
-              <span className="ml-3">{t('prog.restShort', { time: clock(item.restSec) })}</span>
+            <span className="flex flex-wrap gap-x-3 text-muted tabular-nums">
+              <span>{t('prog.summary', { sets: item.sets, reps })}</span>
+              <span>RIR {rirText(rir)}</span>
+              <span>{t('prog.restShort', { time: clock(item.restSec) })}</span>
             </span>
             {item.note && !shown && <span className="block truncate text-sm text-muted">{item.note}</span>}
           </span>

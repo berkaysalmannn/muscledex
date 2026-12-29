@@ -15,7 +15,7 @@
     "settings": "Ajustes"
   },
   "map": {
-    "hint": "Toque em um músculo para ver os exercícios que o trabalham. Deslize para girar.",
+    "hint": "Deslize o dedo pelos músculos e toque para ver os exercícios. Vire com um gesto rápido.",
     "front": "Frente",
     "back": "Costas",
     "side": "Vista",
@@ -181,8 +181,7 @@
     "undo": "Desfazer",
     "deleteTitle": "Apagar este programa?",
     "deleteBody": "{{name}} será apagado para sempre. Não dá para desfazer.",
-    "volume": "Volume muscular da semana",
-    "setsValue": "{{value}} séries efetivas",
+    "volume": "Mapa de calor da semana",
     "showAll": "Ver todos ({{count}})",
     "showLess": "Ver menos",
     "idle": "Sem treino nesta semana:",
@@ -199,15 +198,32 @@
     "dayCount_other": "{{count}} dias",
     "planned": "Planejado",
     "last7": "Feito nos últimos 7 dias",
-    "noneLast7": "Nenhum treino nos últimos 7 dias."
+    "noneLast7": "Nenhum treino nos últimos 7 dias.",
+    "dayMap": "Mapa de calor do dia",
+    "effort": "Esforço",
+    "minutes": "{{count}} min",
+    "setCount": "{{count}} séries",
+    "daysPerWeek": "{{count}} dias por semana",
+    "menu": "{{name}}: opções",
+    "addDay": "Adicionar um dia",
+    "backToList": "Programas",
+    "noDays": "Este programa ainda não tem dia de treino.",
+    "today": "Hoje",
+    "pickDay": "Qual dia?",
+    "effort1": "Muito leve",
+    "effort2": "Leve",
+    "effort3": "Equilibrado",
+    "effort4": "Puxado",
+    "effort5": "Muito puxado"
   },
   "volume": {
-    "over": "Demais: mais de 30 séries",
-    "high": "Bom: 10-30 séries efetivas",
-    "mid": "Médio: 4-10 séries efetivas",
-    "low": "Pouco: menos de 4 séries efetivas",
+    "over": "Demais",
+    "high": "Muito bom",
+    "mid": "Médio",
+    "low": "Pouco",
     "none": "Não trabalha",
-    "overNote": "Os músculos em roxo recebem mais de 30 séries nesta semana. Não foi demonstrado que tanto volume gere mais músculo, e a recuperação pode ficar mais difícil. Considere tirar algumas séries."
+    "overNote": "Os músculos em roxo trabalham demais nesta semana. Tire algumas séries ou pare antes da falha.",
+    "overDay": "Os músculos em roxo trabalham demais neste dia. Tire algumas séries ou passe para outro dia."
   },
   "log": {
     "start": "Começar treino",

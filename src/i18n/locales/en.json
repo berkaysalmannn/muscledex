@@ -15,7 +15,7 @@
     "settings": "Settings"
   },
   "map": {
-    "hint": "Tap a muscle to see the exercises that train it. Swipe to turn around.",
+    "hint": "Slide your finger over the muscles, tap one for its exercises. Flick sideways to turn.",
     "front": "Front",
     "back": "Back",
     "side": "View",
@@ -181,8 +181,7 @@
     "undo": "Undo",
     "deleteTitle": "Delete this program?",
     "deleteBody": "{{name}} will be deleted for good. This cannot be undone.",
-    "volume": "Weekly muscle volume",
-    "setsValue": "{{value}} effective sets",
+    "volume": "Weekly heat map",
     "showAll": "Show all ({{count}})",
     "showLess": "Show less",
     "idle": "Not trained this week:",
@@ -199,15 +198,32 @@
     "dayCount_other": "{{count}} days",
     "planned": "Planned",
     "last7": "Done in the last 7 days",
-    "noneLast7": "No workouts logged in the last 7 days."
+    "noneLast7": "No workouts logged in the last 7 days.",
+    "dayMap": "Heat map of the day",
+    "effort": "Effort",
+    "minutes": "{{count}} min",
+    "setCount": "{{count}} sets",
+    "daysPerWeek": "{{count}} days a week",
+    "menu": "{{name}}: options",
+    "addDay": "Add a day",
+    "backToList": "Programs",
+    "noDays": "This program has no training day yet.",
+    "today": "Today",
+    "pickDay": "Which day?",
+    "effort1": "Very light",
+    "effort2": "Light",
+    "effort3": "Balanced",
+    "effort4": "Hard",
+    "effort5": "Very hard"
   },
   "volume": {
-    "over": "Too much: over 30 sets",
-    "high": "Good: 10-30 effective sets",
-    "mid": "Medium: 4-10 effective sets",
-    "low": "Low: under 4 effective sets",
+    "over": "Too much",
+    "high": "Very good",
+    "mid": "Medium",
+    "low": "Low",
     "none": "Not trained",
-    "overNote": "Purple muscles get more than 30 sets this week. That much has not been shown to build more muscle, and recovery can get harder. Consider dropping a few sets."
+    "overNote": "Purple muscles get too much work this week. Drop a few sets, or stop short of failure.",
+    "overDay": "Purple muscles get too much work on this day. Drop a few sets, or move them to another day."
   },
   "log": {
     "start": "Start workout",

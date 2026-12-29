@@ -9,8 +9,9 @@ import { useUi, type CameraView } from '../store/ui'
 import MusclePanel from './MusclePanel'
 
 const VIEWS: CameraView[] = ['front', 'back']
-/** Horizontal drag (px) that flips the body. */
-const SWIPE = 28
+/** A flick turns the body: this far sideways (px) within this time (ms). A slower finger explores the muscles. */
+const FLICK = 32
+const FLICK_MS = 220
 /** Duration (ms) matching the CSS flip animation. */
 const FLIP_MS = 180
 
@@ -21,9 +22,10 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
   const cameraView = useUi((s) => s.cameraView)
   const setCameraView = useUi((s) => s.setCameraView)
   const dialog = useRef<HTMLDialogElement>(null)
-  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const swipe = useRef<{ x: number; y: number; at: number } | null>(null)
   const prevView = useRef<CameraView>(cameraView)
   const [dragged, setDragged] = useState(false)
+  const [touched, setTouched] = useState<string | null>(null)
   const [turnNonce, setTurnNonce] = useState(0)
   const [turning, setTurning] = useState(false)
   const view = cameraView
@@ -55,17 +57,18 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
     <div className="relative flex h-full min-h-0 flex-col beside:flex-row">
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <div
-          className="atlas-flip-stage touch-pan-y absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24 [@media(max-height:500px)]:pt-3 [@media(max-height:500px)]:pb-3"
+          className="atlas-flip-stage touch-none absolute inset-0 grid place-items-center px-4 pt-[6.75rem] pb-[5.5rem] [container-type:size] sm:pt-32 lg:pt-10 lg:pb-24 [@media(max-height:500px)]:pt-3 [@media(max-height:500px)]:pb-3"
           onPointerDown={(e) => {
-            swipe.current = { x: e.clientX, y: e.clientY }
+            swipe.current = { x: e.clientX, y: e.clientY, at: e.timeStamp }
             setDragged(false)
           }}
-          // Turns while the finger is still moving, once per swipe
+          // A flick turns the body while the finger is still moving, once per touch
           onPointerMove={(e) => {
             const s0 = swipe.current
             if (!s0) return
             const dx = e.clientX - s0.x
-            if (Math.abs(dx) > SWIPE && Math.abs(dx) > Math.abs(e.clientY - s0.y) * 1.5) {
+            if (e.timeStamp - s0.at > FLICK_MS) swipe.current = null
+            else if (Math.abs(dx) > FLICK && Math.abs(dx) > Math.abs(e.clientY - s0.y) * 1.5) {
               swipe.current = null
               setDragged(true)
               flip()
@@ -103,7 +106,7 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
                     className={`absolute inset-0 [backface-visibility:hidden] ${view === v ? '' : 'pointer-events-none'}`}
                     style={v === 'back' ? { transform: 'rotateY(180deg)' } : undefined}
                   >
-                    <BodyAtlas view={v} selected={selected} onSelect={pick} theme={theme} label={t(`map.${v}`)} className="h-full" />
+                    <BodyAtlas view={v} selected={selected} onSelect={pick} onHover={view === v ? setTouched : undefined} theme={theme} label={t(`map.${v}`)} className="h-full" />
                   </div>
                 ))}
               </div>
@@ -115,7 +118,13 @@ export default function MapScreen({ theme }: { theme: 'light' | 'dark' }) {
         </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 sm:p-6">
-          <div className={`max-w-[16rem] transition-opacity duration-200 ${selected ? 'below:pointer-events-none below:opacity-0 [@media(max-height:500px)]:opacity-0' : 'opacity-100'}`}>
+          <div className={`relative max-w-[16rem] transition-opacity duration-200 ${selected ? 'below:pointer-events-none below:opacity-0 [@media(max-height:500px)]:opacity-0' : 'opacity-100'}`}>
+            {touched && !selected && (
+              <p aria-hidden className="absolute inset-0 z-10 bg-bg">
+                <span className="display block text-[2.125rem] leading-[1.05] text-ink">{shortLatin(muscleName(touched))}</span>
+                <span className="text-[15px] text-muted">{muscleLocal(touched, i18n.language)}</span>
+              </p>
+            )}
             <h1 className="display flex items-center gap-2 text-[2.125rem] whitespace-nowrap text-ink sm:text-[3.25rem]">
               <Logo className="size-9 shrink-0 sm:size-12" />
               {t('app.name')}

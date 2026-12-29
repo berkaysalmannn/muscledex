@@ -15,7 +15,7 @@
     "settings": "Ayarlar"
   },
   "map": {
-    "hint": "Bir kasa dokun, onu çalıştıran hareketleri gör. Çevirmek için kaydır.",
+    "hint": "Parmağını kaslarda gezdir, dokununca hareketleri gör. Çevirmek için hızlıca kaydır.",
     "front": "Ön",
     "back": "Arka",
     "side": "Görünüm",
@@ -181,8 +181,7 @@
     "undo": "Geri al",
     "deleteTitle": "Program silinsin mi?",
     "deleteBody": "{{name}} kalıcı olarak silinecek. Bu geri alınamaz.",
-    "volume": "Haftalık kas hacmi",
-    "setsValue": "{{value}} etkili set",
+    "volume": "Haftalık ısı haritası",
     "showAll": "Tümünü göster ({{count}})",
     "showLess": "Daha az göster",
     "idle": "Bu hafta çalışmayanlar:",
@@ -199,15 +198,32 @@
     "dayCount_other": "{{count}} gün",
     "planned": "Programdaki",
     "last7": "Son 7 günde yapılan",
-    "noneLast7": "Son 7 günde kayıtlı antrenman yok."
+    "noneLast7": "Son 7 günde kayıtlı antrenman yok.",
+    "dayMap": "Günün ısı haritası",
+    "effort": "Zorluk",
+    "minutes": "{{count}} dk",
+    "setCount": "{{count}} set",
+    "daysPerWeek": "Haftada {{count}} gün",
+    "menu": "{{name}}: seçenekler",
+    "addDay": "Gün ekle",
+    "backToList": "Programlar",
+    "noDays": "Bu programda henüz antrenman günü yok.",
+    "today": "Bugün",
+    "pickDay": "Hangi gün?",
+    "effort1": "Çok hafif",
+    "effort2": "Hafif",
+    "effort3": "Dengeli",
+    "effort4": "Zorlayıcı",
+    "effort5": "Çok zorlayıcı"
   },
   "volume": {
-    "over": "Fazla: 30 setten çok",
-    "high": "İyi: 10-30 etkili set",
-    "mid": "Orta: 4-10 etkili set",
-    "low": "Az: 4 etkili setten az",
+    "over": "Fazla",
+    "high": "Çok iyi",
+    "mid": "Orta",
+    "low": "Az",
     "none": "Çalışmıyor",
-    "overNote": "Mor kaslara bu hafta 30’dan fazla set düşüyor. Bu kadarının daha çok geliştirdiği gösterilmedi, toparlanman zorlaşabilir. Birkaç set azaltmayı düşün."
+    "overNote": "Mor kaslar bu hafta fazla yükleniyor. Birkaç set azalt ya da setleri tükenmeden bırak.",
+    "overDay": "Mor kaslar bu gün fazla yükleniyor. Birkaç set azalt ya da başka bir güne taşı."
   },
   "log": {
     "start": "Antrenmana başla",

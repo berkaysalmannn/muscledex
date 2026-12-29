@@ -2,8 +2,8 @@ import { create } from 'zustand'
 import { todayIndex } from '../lib/week'
 
 export type Tab = 'map' | 'exercises' | 'program' | 'settings'
-/** What the program tab shows. */
-export type ProgramView = 'plan' | 'workout' | 'history'
+/** What the program tab shows: the table of programs, one day, the running workout or past ones. */
+export type ProgramView = 'plan' | 'day' | 'workout' | 'history'
 export type CameraView = 'front' | 'back'
 
 interface UiState {
@@ -19,6 +19,7 @@ interface UiState {
   setProgramDay: (day: number) => void
   programView: ProgramView
   setProgramView: (v: ProgramView) => void
+  openDay: (day: number) => void
   /** Goes to the running workout from any screen. */
   openWorkout: () => void
   openExercise: (id: string | null) => void
@@ -38,6 +39,7 @@ export const useUi = create<UiState>()((set) => ({
   setProgramDay: (programDay) => set({ programDay }),
   programView: 'plan',
   setProgramView: (programView) => set({ programView }),
+  openDay: (programDay) => set({ programDay, programView: 'day' }),
   openWorkout: () => set({ tab: 'program', programView: 'workout', returnTab: null }),
   openExercise: (exerciseId) => 
     set((s) =>

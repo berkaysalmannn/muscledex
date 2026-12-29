@@ -6,7 +6,7 @@ import { EXERCISE_BY_ID } from '../lib/data'
 import { LEVEL_VAR } from '../lib/muscleColor'
 import { MUSCLES, muscleLocal, muscleName } from '../lib/muscles'
 import { shortLatin } from '../lib/muscleLatin'
-import { shownSets, stimulusLevel } from '../lib/stimulus'
+import { stimulusLevel } from '../lib/stimulus'
 import { loggedWeek, useLogs } from '../store/logs'
 import { plannedWeek, type Program } from '../store/programs'
 import { useSettings } from '../store/settings'
@@ -15,7 +15,7 @@ const PREVIEW = 8
 const scores = (id: string) => EXERCISE_BY_ID[id]?.m
 
 /** How much a week trains each muscle, on the body and as a list: as planned, or as really done. */
-export default function WeekVolume({ program }: { program: Program }) {
+export default function WeekVolume({ program, named }: { program: Program; named?: boolean }) {
   const { t, i18n } = useTranslation()
   const theme = useSettings((s) => s.theme)
   const history = useLogs((s) => s.history)
@@ -33,6 +33,7 @@ export default function WeekVolume({ program }: { program: Program }) {
       <h2 id="week-volume" className="text-lg font-semibold">
         {t('prog.volume')}
       </h2>
+      {named && <p className="text-muted">{program.name || t('prog.untitled')}</p>}
       {history.length > 0 && (
         <div role="radiogroup" aria-label={t('prog.volume')} className="mt-2 flex flex-wrap gap-2">
           {(['plan', 'done'] as const).map((v) => (
@@ -70,7 +71,7 @@ export default function WeekVolume({ program }: { program: Program }) {
                   <span className="text-sm text-muted">{muscleLocal(m, i18n.language)}</span>
                 </span>
                 <span className="text-right leading-tight tabular-nums">
-                  {t('prog.setsValue', { value: num.format(shownSets(v)) })}
+                  {t(`volume.${stimulusLevel(v)}`)}
                   <span className="block text-sm text-muted">
                     {t('prog.dayCount', { count: v.days })}
                     {v.rir !== null && `, RIR ${num.format(v.rir)}`}

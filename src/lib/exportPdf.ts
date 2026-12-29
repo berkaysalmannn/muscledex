@@ -8,7 +8,7 @@ import { EXERCISE_BY_ID, musclesOf } from './data'
 import { exerciseName } from './exercises'
 import { muscleLocal } from './muscles'
 import { PdfDoc } from './pdf'
-import { RIR_DEFAULT, rirText, shownSets, stimulusLevel, type Stimulus } from './stimulus'
+import { RIR_DEFAULT, rirText, stimulusLevel, type Stimulus } from './stimulus'
 import { clock, weekdays } from './week'
 import { weightText } from './weight'
 
@@ -30,7 +30,6 @@ function muscleTable(doc: PdfDoc, title: string, week: Record<string, Stimulus>)
   const lang = i18n.language
   const list = Object.entries(week).sort((a, b) => b[1].sets - a[1].sets)
   if (!list.length) return
-  const num = new Intl.NumberFormat(lang, { maximumFractionDigits: 1 })
   const rows = Math.ceil(list.length / 2)
   const col = (doc.width - 24) / 2
   // Kept on one page.
@@ -45,7 +44,7 @@ function muscleTable(doc: PdfDoc, title: string, week: Record<string, Stimulus>)
       const x = doc.left + c * (col + 24)
       doc.dot(x + 4, doc.y + 6.5, stimulusLevel(s))
       doc.put(muscleLocal(m, lang).replace(/\s*\(.*\)$/, ''), doc.y, { x: x + 14, width: col - 144, lines: 1 })
-      const value = `${i18n.t('prog.setsValue', { value: num.format(shownSets(s)) })}, ${i18n.t('prog.dayCount', { count: s.days })}`
+      const value = `${i18n.t(`volume.${stimulusLevel(s)}`)}, ${i18n.t('prog.dayCount', { count: s.days })}`
       doc.put(value, doc.y, { x: x + col - 128, width: 128, align: 'right', color: 'muted', size: 9, lines: 1 })
     }
     doc.y += 17

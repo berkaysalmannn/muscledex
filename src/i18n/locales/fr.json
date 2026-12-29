@@ -15,7 +15,7 @@
     "settings": "Réglages"
   },
   "map": {
-    "hint": "Touche un muscle pour voir les exercices qui le travaillent. Glisse pour tourner.",
+    "hint": "Glisse le doigt sur les muscles, touche pour voir les exercices. Balaye vite pour tourner.",
     "front": "Avant",
     "back": "Arrière",
     "side": "Vue",
@@ -181,8 +181,7 @@
     "undo": "Annuler",
     "deleteTitle": "Supprimer ce programme ?",
     "deleteBody": "{{name}} sera supprimé définitivement. Impossible d'annuler.",
-    "volume": "Volume musculaire de la semaine",
-    "setsValue": "{{value}} séries efficaces",
+    "volume": "Carte de chaleur de la semaine",
     "showAll": "Tout afficher ({{count}})",
     "showLess": "Afficher moins",
     "idle": "Pas travaillés cette semaine :",
@@ -199,15 +198,32 @@
     "dayCount_other": "{{count}} jours",
     "planned": "Prévu",
     "last7": "Fait ces 7 derniers jours",
-    "noneLast7": "Aucune séance ces 7 derniers jours."
+    "noneLast7": "Aucune séance ces 7 derniers jours.",
+    "dayMap": "Carte de chaleur du jour",
+    "effort": "Effort",
+    "minutes": "{{count}} min",
+    "setCount": "{{count}} séries",
+    "daysPerWeek": "{{count}} jours par semaine",
+    "menu": "{{name}} : options",
+    "addDay": "Ajouter un jour",
+    "backToList": "Programmes",
+    "noDays": "Ce programme n’a pas encore de jour d’entraînement.",
+    "today": "Aujourd’hui",
+    "pickDay": "Quel jour ?",
+    "effort1": "Très léger",
+    "effort2": "Léger",
+    "effort3": "Équilibré",
+    "effort4": "Dur",
+    "effort5": "Très dur"
   },
   "volume": {
-    "over": "Trop : plus de 30 séries",
-    "high": "Bien : 10-30 séries efficaces",
-    "mid": "Moyen : 4-10 séries efficaces",
-    "low": "Peu : moins de 4 séries efficaces",
+    "over": "Trop",
+    "high": "Très bien",
+    "mid": "Moyen",
+    "low": "Peu",
     "none": "Non travaillé",
-    "overNote": "Les muscles en violet reçoivent plus de 30 séries cette semaine. Rien ne montre qu’un tel volume développe plus de muscle, et la récupération peut devenir plus difficile. Pense à retirer quelques séries."
+    "overNote": "Les muscles en violet travaillent trop cette semaine. Retire quelques séries ou arrête-toi avant l’échec.",
+    "overDay": "Les muscles en violet travaillent trop ce jour-là. Retire quelques séries ou déplace-les à un autre jour."
   },
   "log": {
     "start": "Démarrer la séance",

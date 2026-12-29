@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { RIR_DEFAULT, cleanRir, weekStimulus } from '../lib/stimulus'
+import { RIR_DEFAULT, cleanRir, weekStimulus, type Effort } from '../lib/stimulus'
 
 export interface Item {
   uid: string
@@ -130,12 +130,16 @@ export const usePrograms = create<ProgramsState>()(
   ),
 )
 
-/** What the planned week does for each muscle, with the middle of each rep range. */
+/** A planned day as sets to judge, with the middle of each rep range. */
+export const plannedDay = (d: Day): Effort[] =>
+  d.items.map((it) => ({ exId: it.exId, sets: it.sets, reps: (it.repMin + it.repMax) / 2, rir: it.rir ?? RIR_DEFAULT, rest: it.restSec }))
+
+/** What the planned week does for each muscle. */
 export function plannedWeek(p: Program, scores: (exId: string) => Record<string, number> | undefined) {
   return weekStimulus(
     p.days
       .filter((d) => !d.rest)
-      .map((d) => d.items.map((it) => ({ exId: it.exId, sets: it.sets, reps: (it.repMin + it.repMax) / 2, rir: it.rir ?? RIR_DEFAULT }))),
+      .map(plannedDay),
     scores,
   )
 }

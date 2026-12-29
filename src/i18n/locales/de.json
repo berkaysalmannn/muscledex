@@ -15,7 +15,7 @@
     "settings": "Optionen"
   },
   "map": {
-    "hint": "Tippe auf einen Muskel, um passende Übungen zu sehen. Wische zum Drehen.",
+    "hint": "Fahre mit dem Finger über die Muskeln, tippe für Übungen. Zum Drehen schnell wischen.",
     "front": "Vorn",
     "back": "Hinten",
     "side": "Ansicht",
@@ -181,8 +181,7 @@
     "undo": "Rückgängig",
     "deleteTitle": "Dieses Programm löschen?",
     "deleteBody": "{{name}} wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
-    "volume": "Muskelvolumen pro Woche",
-    "setsValue": "{{value}} effektive Sätze",
+    "volume": "Wochen-Heatmap",
     "showAll": "Alle zeigen ({{count}})",
     "showLess": "Weniger zeigen",
     "idle": "Diese Woche nicht trainiert:",
@@ -199,15 +198,32 @@
     "dayCount_other": "{{count}} Tage",
     "planned": "Geplant",
     "last7": "Letzte 7 Tage",
-    "noneLast7": "Kein Training in den letzten 7 Tagen."
+    "noneLast7": "Kein Training in den letzten 7 Tagen.",
+    "dayMap": "Heatmap des Tages",
+    "effort": "Anstrengung",
+    "minutes": "{{count}} Min.",
+    "setCount": "{{count}} Sätze",
+    "daysPerWeek": "{{count}} Tage pro Woche",
+    "menu": "{{name}}: Optionen",
+    "addDay": "Tag hinzufügen",
+    "backToList": "Programme",
+    "noDays": "Dieses Programm hat noch keinen Trainingstag.",
+    "today": "Heute",
+    "pickDay": "Welcher Tag?",
+    "effort1": "Sehr leicht",
+    "effort2": "Leicht",
+    "effort3": "Ausgewogen",
+    "effort4": "Hart",
+    "effort5": "Sehr hart"
   },
   "volume": {
-    "over": "Zu viel: über 30 Sätze",
-    "high": "Gut: 10-30 effektive Sätze",
-    "mid": "Mittel: 4-10 effektive Sätze",
-    "low": "Wenig: unter 4 effektive Sätze",
+    "over": "Zu viel",
+    "high": "Sehr gut",
+    "mid": "Mittel",
+    "low": "Wenig",
     "none": "Nicht trainiert",
-    "overNote": "Lila Muskeln bekommen diese Woche mehr als 30 Sätze. Dass so viel mehr Muskeln aufbaut, ist nicht belegt, und die Erholung kann schwerer fallen. Streiche eventuell ein paar Sätze."
+    "overNote": "Lila Muskeln werden diese Woche zu stark belastet. Streiche ein paar Sätze oder höre vor dem Muskelversagen auf.",
+    "overDay": "Lila Muskeln werden an diesem Tag zu stark belastet. Streiche ein paar Sätze oder verlege sie auf einen anderen Tag."
   },
   "log": {
     "start": "Training starten",
